@@ -1,0 +1,36 @@
+.bingo-container {
+    padding: 20px;
+    background: #f0f0f7;
+    font-family: Verdana, Arial, sans-serif;
+    color: #4a4a4a;
+    min-height: 80vh;
+}
+
+h1 {
+    color: #c85d7a;
+}
+
+table {
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: white;
+}
+
+td {
+    font-size: 12px;
+    border: solid 1px #d0cfd7;
+    padding: 10px;
+    text-align: center;
+    width: 100px;
+    height: 100px;
+}
+
+button {
+    background-color: #c85d7a;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+}

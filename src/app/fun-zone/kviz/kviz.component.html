@@ -1,0 +1,68 @@
+<div class="kviz-container">
+    <h1> KVIZ </h1>
+    <hr>
+
+    <p>Dobro došli na studentski kviz! Testirajte svoje znanje u HTML-u i osnovama weba. <br>
+        Odaberite tačne odgovor(e) za svako pitanje! Neki mogu imati više tačnih opcija. </p>
+    <br>
+
+    <form>
+        <ol>
+            <li>
+                <p>Šta je skraćenica HTML?</p>
+                <label><input type="radio" name="p1" value="a" (change)="odgovori.pitanje1 = 'a'"> Hyper Transfer Markup
+                    Language</label><br>
+                <label><input type="radio" name="p1" value="b" (change)="odgovori.pitanje1 = 'b'"> Hyper Text Markup
+                    Language</label><br>
+                <label><input type="radio" name="p1" value="c" (change)="odgovori.pitanje1 = 'c'"> Hyperlinks and Text
+                    Markup
+                    Language</label>
+            </li>
+
+            <li>
+                <p>Koje se oznake koriste za izradu popisa u HTML-u?</p>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje2', 'ul', $event)">
+                    &lt;ul&gt;</label><br>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje2', 'ol', $event)">
+                    &lt;ol&gt;</label><br>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje2', 'li', $event)">
+                    &lt;li&gt;</label><br>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje2', 'br', $event)"> &lt;br&gt;</label>
+            </li>
+
+            <li>
+                <p>Koja se oznaka koristi za umetanje slike?</p>
+                <label><input type="radio" name="p3" value="a" (change)="odgovori.pitanje3 = 'a'">
+                    &lt;image&gt;</label><br>
+                <label><input type="radio" name="p3" value="b" (change)="odgovori.pitanje3 = 'b'">
+                    &lt;img&gt;</label><br>
+                <label><input type="radio" name="p3" value="c" (change)="odgovori.pitanje3 = 'c'"> &lt;src&gt;</label>
+            </li>
+
+            <li>
+                <p>Koji od sljedećih su valjani HTML atributi?</p>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje4', 'href', $event)"> href</label><br>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje4', 'src', $event)"> src</label><br>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje4', 'alt', $event)"> alt</label><br>
+                <label><input type="checkbox" (change)="kliknutCheckbox('pitanje4', 'bold', $event)"> bold</label>
+            </li>
+
+            <li>
+                <p>Koji je ispravan način za stvaranje linkova u HTML-u?</p>
+                <label><input type="radio" name="p5" value="a" (change)="odgovori.pitanje5 = 'a'"> &lt;a
+                    href="example.com"&gt;Click&lt;/a&gt;</label><br>
+                <label><input type="radio" name="p5" value="b" (change)="odgovori.pitanje5 = 'b'"> &lt;a
+                    link="example.com"&gt;Click&lt;/a&gt;</label><br>
+                <label><input type="radio" name="p5" value="c" (change)="odgovori.pitanje5 = 'c'">
+                    &lt;link&gt;Click&lt;/link&gt;</label>
+            </li>
+        </ol>
+
+        <button type="button" (click)="provjeri()"> Provjerite odgovore</button>
+    </form>
+
+    <div *ngIf="tekstRezultata" [class.success]="bodovi > 3" [class.error]="bodovi <= 3"
+        style="margin-top: 20px; font-weight: bold;">
+        {{ tekstRezultata }}
+    </div>
+</div>

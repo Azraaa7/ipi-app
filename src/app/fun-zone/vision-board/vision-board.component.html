@@ -1,0 +1,37 @@
+<div class="vision-container">
+    <h1>Student Fun Zone – Vision Board</h1>
+
+    <div class="toolbar">
+        <button (click)="dodajBiljesku()">+ Post It</button>
+        <button (click)="dodajSliku()">+ Slika</button>
+        <button (click)="dodajCitat()">+ Citat</button>
+        <button (click)="snimiPlocu()">Snimi</button>
+        <button (click)="ocistiPlocu()">Očisti ploču</button>
+    </div>
+
+    <div class="board">
+        <!-- Prikazujemo sve elemente -->
+        <div *ngFor="let element of elementi" class="item" [ngClass]="[element.tip, element.boja || '']"
+            [style.left.px]="element.lijevo" [style.top.px]="element.vrh" [style.zIndex]="element.zIndex"
+            (mousedown)="zapocniPomjeranje($event, element)">
+
+            <button class="delete-btn" (mousedown)="$event.stopPropagation()"
+                (click)="obrisiElement(element)">✖</button>
+
+            <!-- Ako je slika -->
+            <div *ngIf="element.tip === 'slika'">
+                <img [src]="element.sadrzaj" draggable="false">
+            </div>
+
+            <!-- Ako nije slika (tekst) -->
+            <div *ngIf="element.tip !== 'slika'" contenteditable="true" (input)="promjenaTeksta($event, element)"
+                (mousedown)="$event.stopPropagation()">
+                {{ element.sadrzaj }}
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+    </footer>
+</div>

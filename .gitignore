@@ -1,0 +1,10 @@
+# Folders to ignore
+node_modules/
+.angular/
+dist/
+.vscode/
+
+# Other typical angular ignores
+.idea/
+.DS_Store
+*.log

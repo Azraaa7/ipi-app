@@ -1,0 +1,137 @@
+.trackers-container {
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #1a237e;
+    margin-bottom: 30px;
+}
+
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tracker-card {
+    background-color: #9fa8da;
+    padding: 40px 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+}
+
+.tracker-card:hover {
+    transform: scale(1.05);
+    background-color: #7986cb;
+}
+
+.tracker-card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* DETALJI */
+.tracker-detail {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #e8eaf6;
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    min-height: 400px;
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    color: blue;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.input-box {
+    background-color: #9fa8da;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.input-box input,
+.input-box select {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+}
+
+.input-box button {
+    background-color: white;
+    color: #1a237e;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.lista-stavki {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.lista-stavki li {
+    background: white;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.habit-list {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.habit-item {
+    background: white;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

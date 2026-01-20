@@ -1,0 +1,68 @@
+<div class="kanban-container">
+    <h1>Kanban ploča</h1>
+
+    <div class="buttons">
+        <button (click)="prikaziProzorZaZadatke = true">Dodaj zadatak</button>
+        <button (click)="snimiPlocu()">Snimi</button>
+        <button (click)="prikaziProzorZaBrisanje = true">Očisti ploču</button>
+    </div>
+
+    <!-- Prozor za dodavanje -->
+    <div class="modal" [style.display]="prikaziProzorZaZadatke ? 'block' : 'none'">
+        <div class="modal-content">
+            <h3>Dodaj zadatak</h3>
+            <input type="text" [(ngModel)]="noviZadatakTekst" placeholder="Vaš zadatak..." />
+            <div class="modal-buttons">
+                <button (click)="dodajZadatak()">Dodaj</button>
+                <button (click)="prikaziProzorZaZadatke = false">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prozor za brisanje -->
+    <div class="modal" [style.display]="prikaziProzorZaBrisanje ? 'block' : 'none'">
+        <div class="modal-content">
+            <h3>Očisti cijelu ploču?</h3>
+            <p>Ova se radnja ne može poništiti.</p>
+            <div class="modal-buttons">
+                <button (click)="ocistiPlocu()" style="background:#e74c3c;">Očisti</button>
+                <button (click)="prikaziProzorZaBrisanje = false">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="board">
+        <!-- Kolona 1: Za uraditi -->
+        <div class="column" (dragover)="dozvoliSpustanje($event)" (drop)="spustiZadatak($event, 'za-uraditi')">
+            <h2>To Do</h2>
+            <div class="taskList">
+                <div *ngFor="let zadatak of dajZadatke('za-uraditi')" class="task" draggable="true"
+                    (dragstart)="zapocniPrevlacenje($event, zadatak)">
+                    {{ zadatak.tekst }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolona 2: U toku -->
+        <div class="column" (dragover)="dozvoliSpustanje($event)" (drop)="spustiZadatak($event, 'u-toku')">
+            <h2>In Progress</h2>
+            <div class="taskList">
+                <div *ngFor="let zadatak of dajZadatke('u-toku')" class="task" draggable="true"
+                    (dragstart)="zapocniPrevlacenje($event, zadatak)">
+                    {{ zadatak.tekst }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolona 3: Gotovo -->
+        <div class="column" (dragover)="dozvoliSpustanje($event)" (drop)="spustiZadatak($event, 'gotovo')">
+            <h2>Done</h2>
+            <div class="taskList">
+                <div *ngFor="let zadatak of dajZadatke('gotovo')" class="task" draggable="true"
+                    (dragstart)="zapocniPrevlacenje($event, zadatak)">
+                    {{ zadatak.tekst }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

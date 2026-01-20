@@ -1,0 +1,176 @@
+<div class="trackers-container">
+
+
+    <div *ngIf="trenutniTracker == ''" class="main-menu">
+        <h1>MY TRACKERS</h1>
+
+        <div class="grid-container">
+            <div class="tracker-card" (click)="otvoriTracker('sleep')">
+                <h3>SLEEP TRACKER</h3>
+            </div>
+            <div class="tracker-card" (click)="otvoriTracker('meal')">
+                <h3>MEAL TRACKER</h3>
+            </div>
+            <div class="tracker-card" (click)="otvoriTracker('habit')">
+                <h3>HABIT TRACKER</h3>
+            </div>
+            <div class="tracker-card" (click)="otvoriTracker('study')">
+                <h3>STUDY PLANNER</h3>
+            </div>
+            <div class="tracker-card" (click)="otvoriTracker('pixel')">
+                <h3>PIXEL TRACKER</h3>
+            </div>
+            <div class="tracker-card" (click)="otvoriTracker('water')">
+                <h3>WATER TRACKER</h3>
+            </div>
+            <div class="tracker-card" (click)="otvoriTracker('calendar')">
+                <h3>CALENDAR TRACKER</h3>
+            </div>
+            <div class="tracker-card" (click)="otvoriTracker('task')">
+                <h3>TASK/PROJECT PLANNER</h3>
+            </div>
+        </div>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'sleep'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>SLEEP TRACKER</h1>
+        <div class="input-box">
+            <label>Broj sati sna:</label>
+            <input type="number" [(ngModel)]="satiSna">
+            <label>Datum:</label>
+            <input type="date" [(ngModel)]="datumSna">
+            <button (click)="spasiSan()">SPASI</button>
+        </div>
+        <ul class="lista-stavki">
+            <li *ngFor="let s of istorijaSna">Dana {{s.datum}} spavali ste {{s.sati}} h.</li>
+        </ul>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'meal'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>MEAL TRACKER</h1>
+        <div class="input-box">
+            <label>Naziv obroka:</label>
+            <input type="text" [(ngModel)]="obrok" placeholder="Npr. Ručak">
+            <label>Kalorije (cca):</label>
+            <input type="number" [(ngModel)]="kalorije">
+            <button (click)="spasiObrok()">DODAJ</button>
+        </div>
+        <ul class="lista-stavki">
+            <li *ngFor="let m of istorijaObroka">{{m.naziv}} ({{m.kalorije}} kcal)</li>
+        </ul>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'habit'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>HABIT TRACKER</h1>
+        <div class="input-box">
+            <label>Nova navika:</label>
+            <input type="text" [(ngModel)]="novaNavika" placeholder="Npr. Čitanje">
+            <button (click)="dodajNaviku()">DODAJ NAVIKU</button>
+        </div>
+        <div class="habit-list">
+            <div *ngFor="let h of navike" class="habit-item">
+                <input type="checkbox" [checked]="h.uradjeno" (change)="oznaciNaviku(h)">
+                <span [class.completed]="h.uradjeno">{{h.tekst}}</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'study'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>STUDY PLANNER</h1>
+        <div class="input-box">
+            <label>Predmet:</label>
+            <input type="text" [(ngModel)]="predmet">
+            <label>Planirano vrijeme (sati):</label>
+            <input type="number" [(ngModel)]="vrijemeUcenja">
+            <button (click)="dodajUcenje()">DODAJ U PLAN</button>
+        </div>
+        <ul class="lista-stavki">
+            <li *ngFor="let p of planUcenja">{{p.predmet}} - {{p.sati}} sati</li>
+        </ul>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'pixel'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>PIXEL (MOOD) TRACKER</h1>
+        <div class="input-box">
+            <label>Kako se osjećate danas?</label>
+            <select [(ngModel)]="raspolozenje" style="padding: 10px; width: 100%; border-radius: 5px;">
+                <option value="Sretno">😊 Sretno</option>
+                <option value="Umorno">😴 Umorno</option>
+                <option value="Tužno">😢 Tužno</option>
+                <option value="Produktivno">🚀 Produktivno</option>
+            </select>
+            <label>Datum:</label>
+            <input type="date" [(ngModel)]="datumRaspolozenja">
+            <button (click)="spasiRaspolozenje()">SPASI</button>
+        </div>
+        <ul class="lista-stavki">
+            <li *ngFor="let r of istorijaRaspolozenja">{{r.datum}}: {{r.mood}}</li>
+        </ul>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'water'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>WATER TRACKER</h1>
+        <div class="tracker-content">
+            <div class="input-box">
+                <label>Koliko čaša vode ste popili?</label>
+                <input type="number" [(ngModel)]="unosVode" placeholder="Unesi broj...">
+                <label>Datum:</label>
+                <input type="date" [(ngModel)]="datumVode">
+                <button (click)="spasiVodu()">SPASI</button>
+            </div>
+            <div class="calendar-placeholder">
+                <p>Istorija unosa:</p>
+                <ul>
+                    <li *ngFor="let unos of istorijaVode">
+                        {{ unos.datum }}: {{ unos.kolicina }} čaša
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'calendar'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>CALENDAR TRACKER</h1>
+        <div class="input-box">
+            <label>Događaj:</label>
+            <input type="text" [(ngModel)]="dogadjaj">
+            <label>Datum:</label>
+            <input type="date" [(ngModel)]="datumDogadjaja">
+            <button (click)="dodajDogadjaj()">DODAJ NA KALENDAR</button>
+        </div>
+        <ul class="lista-stavki">
+            <li *ngFor="let d of kalendar">📅 {{d.datum}}: {{d.naslov}}</li>
+        </ul>
+    </div>
+
+
+    <div *ngIf="trenutniTracker == 'task'" class="tracker-detail">
+        <button class="back-btn" (click)="nazadNaMeni()">← Nazad</button>
+        <h1>TASK/PROJECT PLANNER</h1>
+        <div class="input-box">
+            <label>Naziv projekta:</label>
+            <input type="text" [(ngModel)]="nazivProjekta">
+            <label>Rok:</label>
+            <input type="date" [(ngModel)]="rokProjekta">
+            <button (click)="dodajProjekat()">DODAJ PROJEKAT</button>
+        </div>
+        <ul class="lista-stavki">
+            <li *ngFor="let p of listaProjekata">📁 {{p.naziv}} (Rok: {{p.rok}})</li>
+        </ul>
+    </div>
+
+</div>

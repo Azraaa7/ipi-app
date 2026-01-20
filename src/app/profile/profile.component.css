@@ -1,0 +1,29 @@
+.profile-container {
+    padding: 20px;
+}
+
+.profile-header {
+    background-color: #0000FF;
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    padding: 15px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.nav-btn.active {
+    background-color: #0000CC;
+    border: 2px solid white;
+
+}
+
+.profile-content {
+    padding: 20px;
+}

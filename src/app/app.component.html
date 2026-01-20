@@ -1,0 +1,45 @@
+<header style="display: flex; align-items: center; padding: 10px;">
+  <img src="assets/logo-ipi.png" alt="Logo" height="70">
+  <h1 style="margin-left: 20px; font-family: Arial; font-size: 20px; color: #1a237e;">
+
+  </h1>
+</header>
+
+<nav>
+
+  <ul *ngIf="(authServis.statusPrijave | async) === false">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">O KURSEVIMA</a></li>
+    <li><a routerLink="/popis" routerLinkActive="active">POPIS KURSEVA</a></li>
+    <li><a routerLink="/raspored" routerLinkActive="active">RASPORED KURSEVA</a></li>
+    <li><a routerLink="/kontakt" routerLinkActive="active">KONTAKT</a></li>
+    <li style="margin-left: auto;"><a routerLink="/login" routerLinkActive="active">LOGIN/REGISTER</a></li>
+  </ul>
+
+
+  <ul *ngIf="(authServis.statusPrijave | async) === true" style="background-color: #0000FF;">
+    <li><a routerLink="/profile" routerLinkActive="active">VIEW PROFILE</a></li>
+
+    <li class="dropdown">
+      <a href="#" (click)="$event.preventDefault()">STUDENT FUN ZONE</a>
+      <ul class="dropdown-content">
+        <li><a routerLink="/fun-zone/bingo">Bingo</a></li>
+        <li><a routerLink="/fun-zone/kviz">Kviz</a></li>
+        <li><a routerLink="/fun-zone/kanban">Kanban Board</a></li>
+        <li><a routerLink="/fun-zone/visionboard">Vision Board</a></li>
+        <li><a routerLink="/fun-zone/whiteboard">Whiteboard</a></li>
+      </ul>
+    </li>
+
+    <li><a routerLink="/trackers" routerLinkActive="active">MY TRACKERS</a></li>
+
+    <li style="margin-left: auto;">
+      <a (click)="authServis.odjava()" style="cursor: pointer;">LOGOUT</a>
+    </li>
+  </ul>
+</nav>
+
+<router-outlet></router-outlet>
+
+<footer style="text-align: center; padding: 15px; font-size: 12px; font-family: Arial;">
+  &copy; Internacionalna poslovno-informaciona akademija Tuzla
+</footer>

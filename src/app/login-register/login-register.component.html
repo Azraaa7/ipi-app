@@ -1,0 +1,58 @@
+<div class="auth-container">
+    <div class="auth-box">
+        <h2>{{ loginMod ? 'LOGIN' : 'REGISTER' }}</h2>
+
+        <form (ngSubmit)="potvrdi()">
+
+            <div class="form-group" *ngIf="!loginMod">
+                <input type="text" placeholder="Unesite ime" [(ngModel)]="registracija.ime" name="ime" required>
+            </div>
+
+
+            <div class="form-group" *ngIf="loginMod">
+                <input type="email" placeholder="Unesite email" [(ngModel)]="prijava.email" name="loginEmail" required>
+            </div>
+
+            <div class="form-group" *ngIf="!loginMod">
+                <input type="email" placeholder="Unesite email" [(ngModel)]="registracija.email" name="registerEmail"
+                    required>
+            </div>
+
+
+            <div class="form-group" *ngIf="loginMod">
+                <input type="password" placeholder="Unesite password" [(ngModel)]="prijava.password"
+                    name="loginPassword" required>
+            </div>
+
+
+            <div class="form-group" *ngIf="!loginMod">
+                <input type="password" placeholder="Unesite password" [(ngModel)]="registracija.password"
+                    name="registerPassword" required>
+            </div>
+
+
+            <div class="form-group" *ngIf="!loginMod">
+                <label>Izbor teme:</label>
+                <div class="radio-group">
+                    <label><input type="radio" value="zelena" [(ngModel)]="registracija.boja" name="boja">
+                        zelena</label>
+                    <label><input type="radio" value="plava" [(ngModel)]="registracija.boja" name="boja"> plava</label>
+                    <label><input type="radio" value="roza" [(ngModel)]="registracija.boja" name="boja"> roza</label>
+                    <label><input type="radio" value="tamna/dark" [(ngModel)]="registracija.boja" name="boja">
+                        tamna/dark</label>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-btn">{{ loginMod ? 'Login' : 'Register' }}</button>
+        </form>
+
+        <div class="switch-mode">
+            <p>
+                {{ loginMod ? 'Nemate račun?' : 'Već imate račun?' }}
+                <a (click)="promijeniMod()" style="cursor: pointer; color: blue; text-decoration: underline;">
+                    {{ loginMod ? 'Registrujte se' : 'Prijavite se' }}
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
